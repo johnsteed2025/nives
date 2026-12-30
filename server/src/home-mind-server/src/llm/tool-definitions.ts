@@ -65,6 +65,10 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
       "Call a Home Assistant service to control devices (turn on/off lights, set thermostat, etc.). " +
       "Services that return data (weather.get_forecasts, calendar.get_events, todo.get_items, ...) " +
       "work too: their result comes back in `service_response`, with no extra flag needed. " +
+      "EXPOSED SCRIPTS: when the user needs a script result, call its own service directly " +
+      "(domain `script`, service equal to the script entity ID without `script.`; e.g. " +
+      "`script.describe_camera` → service `describe_camera`) and read `service_response`. " +
+      "Do not use `script.turn_on` for this: it starts the script without returning its result. " +
       "FORECASTS: weather entities do NOT carry a forecast in their attributes. For tomorrow's " +
       "weather, rain, or any forecast, call weather.get_forecasts with entity_id set to the weather " +
       "entity and data {\"type\": \"daily\"} (or \"hourly\"), then read service_response.",
